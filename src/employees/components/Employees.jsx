@@ -13,6 +13,7 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
 
 export default function Employees() {
   const dispatch = useDispatch();
@@ -48,7 +49,12 @@ export default function Employees() {
                   <TableRow key={employee.id} hover>
                     <TableCell>{employee.id}</TableCell>
                     <TableCell>{employee.name}</TableCell>
-                    <TableCell>{employee.job}</TableCell>
+                    <TableCell><Chip 
+                        label={employee.job} 
+                        color={employee.job === 'Админ' ? 'error' : employee.job === 'Тренер' ? 'success' : 'default'}
+                        size="small" 
+                        variant="outlined" 
+                      /></TableCell>
                   </TableRow>
                 ))
               ) : (

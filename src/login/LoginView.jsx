@@ -1,12 +1,24 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react'; 
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom'; 
 import { loginUser } from '../store/actions/authActions';
 
 export default function LoginView() {
   const dispatch = useDispatch();
-  const { loading, error } = useSelector((state) => state.auth);
+  const navigate = useNavigate(); 
+  
+ 
+  const { loading, error, isAuth } = useSelector((state) => state.auth);
+  
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+
+  useEffect(() => {
+    if (isAuth) {
+      navigate('/employees');
+    }
+  }, [isAuth, navigate]);
 
   const onSubmit = (event) => {
     event.preventDefault();

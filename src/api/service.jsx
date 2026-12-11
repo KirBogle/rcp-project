@@ -1,3 +1,16 @@
+export const AuthAPI = {
+  users: [
+    { id: 1, email: 'admin@test.com', password: '123456', name: 'Администратор' }
+  ],
+  login: function (email, password) {
+    const user = this.users.find(u => u.email === email && u.password === password);
+    if (user) {
+      return { user: { id: user.id, name: user.name, email: user.email }, token: 'fake-token-123' };
+    }
+    throw new Error('Неверный email или пароль');
+  }
+};
+
 const EmployeeAPI = {
   employees: [
     { id: 1, name: "Ben Blocker", job: "Тренер" },

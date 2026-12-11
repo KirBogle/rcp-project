@@ -7,7 +7,6 @@ const initialState = {
   error: null,
 };
 
-// Список меняется только ответами thunk-экшенов, не локальными reducers.
 const employeeSlice = createSlice({
   name: 'employee',
   initialState,

@@ -6,7 +6,7 @@ export default function Employees() {
   const dispatch = useDispatch();
   const { employees, loading } = useSelector((state) => state.employee);
 
-  // Список запрашивается один раз, когда компонент появляется на странице.
+
   useEffect(() => {
     dispatch(fetchEmployees());
   }, [dispatch]);
@@ -17,14 +17,18 @@ export default function Employees() {
 
   return (
     <div className="container">
-      <h1>Сотрудники</h1>
-      <ul>
-        {employees.map((employee) => (
-          <li key={employee.id}>
-            {employee.name} — {employee.job}
-          </li>
-        ))}
-      </ul>
-    </div>
+  <h1>Сотрудники</h1>
+  <ul>
+    {employees && employees.length > 0 ? (
+      employees.map((employee) => (
+        <li key={employee.id}>
+          {employee.name} — {employee.job}
+        </li>
+      ))
+    ) : (
+      <li>Нет данных о сотрудниках</li>
+    )}
+  </ul>
+</div>
   );
 }

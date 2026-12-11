@@ -9,7 +9,6 @@ const initialState = {
   error: null,
 };
 
-// Синхронных reducers нет: вход и выход приходят только как async-экшены.
 const authSlice = createSlice({
   name: 'auth',
   initialState,

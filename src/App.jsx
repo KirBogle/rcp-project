@@ -1,13 +1,15 @@
-import { Provider } from 'react-redux';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Employees from './employees/components/Employees';
 import LoginView from './login/LoginView';
-import { store } from './store/store';
 
 export default function App() {
   return (
-    <Provider store={store}>
-      <LoginView />
-      <Employees />
-    </Provider>
+    <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      
+      <Route path="/login" element={<LoginView />} />
+      
+      <Route path="/employees" element={<Employees />} />
+    </Routes>
   );
 }

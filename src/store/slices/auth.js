@@ -1,10 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { loginUser, logoutUser } from '../actions/authActions';
 
+const readStoredUser = () => {
+  try {
+    const raw = localStorage.getItem('user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
+const token = localStorage.getItem('token');
+
 const initialState = {
-  user: null,
-  token: null,
-  isAuth: false,
+  user: readStoredUser(),
+  token,
+  isAuth: Boolean(token),
   loading: false,
   error: null,
 };

@@ -1,7 +1,7 @@
 import { AppBar, Toolbar, Typography, Button, Container, Box, Avatar } from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { logoutUser } from '../store/actions/authActions';
 
 export default function Layout({ children }) {

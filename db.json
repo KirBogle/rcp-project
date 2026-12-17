@@ -1,0 +1,72 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "123456",
+      "name": "Администратор"
+    }
+  ],
+  "employees": [
+    {
+      "id": 1,
+      "name": "Ben Blocker",
+      "job": "Тренер",
+      "department": "Тренировки",
+      "status": "Активен",
+      "email": "ben@test.com",
+      "phone": "+7 (999) 111-11-11",
+      "hireDate": "2021-03-01"
+    },
+    {
+      "id": 2,
+      "name": "Dave Defender",
+      "job": "Админ",
+      "department": "Администрация",
+      "status": "Активен",
+      "email": "dave@test.com",
+      "phone": "+7 (999) 222-22-22",
+      "hireDate": "2020-07-15"
+    },
+    {
+      "id": 3,
+      "name": "Sam Sweeper",
+      "job": "Посетитель",
+      "department": "Клининг",
+      "status": "В отпуске",
+      "email": "sam@test.com",
+      "phone": "+7 (999) 333-33-33",
+      "hireDate": "2022-01-10"
+    },
+    {
+      "id": 4,
+      "name": "Matt Midfielder",
+      "job": "Тренер",
+      "department": "Тренировки",
+      "status": "Активен",
+      "email": "matt@test.com",
+      "phone": "+7 (999) 444-44-44",
+      "hireDate": "2019-11-05"
+    },
+    {
+      "id": 5,
+      "name": "William Winger",
+      "job": "Посетитель",
+      "department": "Ресепшн",
+      "status": "Уволен",
+      "email": "william@test.com",
+      "phone": "+7 (999) 555-55-55",
+      "hireDate": "2023-06-20"
+    },
+    {
+      "id": 6,
+      "name": "Fillipe Forward",
+      "job": "Админ",
+      "department": "Администрация",
+      "status": "Активен",
+      "email": "fillipe@test.com",
+      "phone": "+7 (999) 666-66-66",
+      "hireDate": "2021-09-30"
+    }
+  ]
+}

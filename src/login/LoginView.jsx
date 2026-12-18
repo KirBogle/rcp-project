@@ -5,14 +5,20 @@ import { z } from 'zod';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { loginUser } from '../store/actions/authActions';
+import { useColorMode } from '../context/ColorModeContext';
 
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import IconButton from '@mui/material/IconButton';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
+
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
 
 const schema = z.object({
   email: z
@@ -26,6 +32,7 @@ export default function LoginView() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { loading, error, isAuth } = useSelector((state) => state.auth);
+  const { mode, toggleColorMode } = useColorMode();
 
   const {
     control,
@@ -46,6 +53,16 @@ export default function LoginView() {
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh' }}>
+      <Tooltip title={mode === 'light' ? 'Тёмная тема' : 'Светлая тема'}>
+        <IconButton
+          onClick={toggleColorMode}
+          aria-label="Переключить тему"
+          sx={{ position: 'fixed', top: 16, right: 16, zIndex: 10 }}
+        >
+          {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
+        </IconButton>
+      </Tooltip>
+
       <Box
         sx={{
           flex: 1,

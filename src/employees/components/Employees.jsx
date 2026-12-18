@@ -433,7 +433,14 @@ export default function Employees() {
 
       <TableContainer component={Paper} elevation={2}>
         <Table sx={{ minWidth: 900 }}>
-          <TableHead sx={{ backgroundColor: 'grey.50' }}>
+          <TableHead
+            sx={{
+              backgroundColor: (theme) =>
+                theme.palette.mode === 'dark'
+                  ? theme.palette.grey[800]
+                  : theme.palette.grey[50],
+            }}
+          >
             <TableRow>
               <TableCell padding="checkbox">
                 <Checkbox
